@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #ff5252;
+        }
+
+        .weather-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .city-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .weather-icon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+
+        .temperature {
+            font-size: 56px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            font-size: 18px;
+            color: #666;
+            text-transform: capitalize;
+            margin-bottom: 30px;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .error {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .forecast {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .forecast-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .forecast-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 10px;
+        }
+
+        .forecast-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .forecast-item-icon {
+            font-size: 30px;
+            margin: 5px 0;
+        }
+
+        .forecast-item-temp {
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="cityInput" 
+                placeholder="ค้นหาเมือง (เช่น Bangkok, London)" 
+                value="Bangkok"
+            >
+            <button onclick="searchWeather()">ค้นหา</button>
+        </div>
+
+        <div id="content">
+            <div class="loading">⏳ กำลังโหลด...</div>
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = '4d8fb5b93d4af21d66a2948710284366';
+        const WEATHER_API = 'https://api.openweathermap.org/data/2.5/weather';
+        const FORECAST_API = 'https://api.openweathermap.org/data/2.5/forecast';
+
+        const weatherIcons = {
+            '01d': '☀️',
+            '01n': '🌙',
+            '02d': '⛅',
+            '02n': '🌤️',
+            '03d': '☁️',
+            '03n': '☁️',
+            '04d': '☁️',
+            '04n': '☁️',
+            '09d': '🌧️',
+            '09n': '🌧️',
+            '10d': '🌦️',
+            '10n': '🌧️',
+            '11d': '⛈️',
+            '11n': '⛈️',
+            '13d': '❄️',
+            '13n': '❄️',
+            '50d': '🌫️',
+            '50n': '🌫️'
+        };
+
+        function getWeatherIcon(iconCode) {
+            return weatherIcons[iconCode] || '🌤️';
+        }
+
+        async function searchWeather() {
+            const city = document.getElementById('cityInput').value.trim();
+            if (!city) {
+                alert('กรุณากรอกชื่อเมือง');
+                return;
+            }
+            await getWeather(city);
+        }
+
+        async function getWeather(city) {
+            const contentDiv = document.getElementById('content');
+            contentDiv.innerHTML = '<div class="loading">⏳ กำลังโหลด...</div>';
+
+            try {
+                // ดึงข้อมูลสภาพอากาศปัจจุบัน
+                const response = await fetch(
+                    `${WEATHER_API}?q=${city}&appid=${API_KEY}&units=metric&lang=th`
+                );
+
+                if (!response.ok) {
+                    throw new Error('ไม่พบเมืองนี้');
+                }
+
+                const data = await response.json();
+
+                // ดึงข้อมูลพยากรณ์อากาศ
+                const forecastResponse = await fetch(
+                    `${FORECAST_API}?lat=${data.coord.lat}&lon=${data.coord.lon}&appid=${API_KEY}&units=metric&lang=th`
+                );
+                const forecastData = await forecastResponse.json();
+
+                displayWeather(data, forecastData);
+            } catch (error) {
+                contentDiv.innerHTML = `<div class="error">❌ ${error.message}</div>`;
+            }
+        }
+
+        function displayWeather(data, forecastData) {
+            const contentDiv = document.getElementById('content');
+            const temp = Math.round(data.main.temp);
+            const feelsLike = Math.round(data.main.feels_like);
+            const humidity = data.main.humidity;
+            const windSpeed = Math.round(data.wind.speed);
+            const description = data.weather[0].description;
+            const icon = getWeatherIcon(data.weather[0].icon);
+
+            let html = `
+                <div class="weather-card">
+                    <div class="city-name">${data.name}, ${data.sys.country}</div>
+                    <div class="weather-icon">${icon}</div>
+                    <div class="temperature">${temp}°C</div>
+                    <div class="description">${description}</div>
+                    
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <div class="detail-label">ความชื้น</div>
+                            <div class="detail-value">${humidity}%</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">ความเร็วลม</div>
+                            <div class="detail-value">${windSpeed} m/s</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">ความรู้สึก</div>
+                            <div class="detail-value">${feelsLike}°C</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">ความกดอากาศ</div>
+                            <div class="detail-value">${data.main.pressure} hPa</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // เพิ่มพยากรณ์อากาศ 5 วัน
+            const dailyForecasts = {};
+            forecastData.list.forEach(item => {
+                const date = new Date(item.dt * 1000).toLocaleDateString('th-TH');
+                if (!dailyForecasts[date]) {
+                    dailyForecasts[date] = item;
+                }
+            });
+
+            if (Object.keys(dailyForecasts).length > 1) {
+                html += '<div class="forecast"><div class="forecast-title">📅 พยากรณ์อากาศ</div><div class="forecast-items">';
+                
+                Object.entries(dailyForecasts).slice(1, 6).forEach(([date, forecast]) => {
+                    const forecastTemp = Math.round(forecast.main.temp);
+                    const forecastIcon = getWeatherIcon(forecast.weather[0].icon);
+                    html += `
+                        <div class="forecast-item">
+                            <div style="font-size: 12px; color: #999;">${new Date(forecast.dt * 1000).toLocaleDateString('th-TH', {month: 'short', day: 'numeric'})}</div>
+                            <div class="forecast-item-icon">${forecastIcon}</div>
+                            <div class="forecast-item-temp">${forecastTemp}°C</div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div></div>';
+            }
+
+            contentDiv.innerHTML = html;
+        }
+
+        // โหลดข้อมูลเมื่อหน้าเปิด
+        window.addEventListener('load', () => {
+            getWeather('Bangkok');
+        });
+
+        // ค้นหาเมื่อกด Enter
+        document.getElementById('cityInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchWeather();
+            }
+        });
+    </script>
+</body>
+</html>
