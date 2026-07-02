@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wallet - แจกเงินทุกเทศกาล</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}.container{background:#fff;padding:40px;border-radius:15px;box-shadow:0 15px 35px rgba(0,0,0,.3);max-width:700px;width:100%}.header{text-align:center;margin-bottom:30px}.header h1{color:#667eea;font-size:2.5em;margin-bottom:10px}.wallet-balance{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:25px;border-radius:10px;text-align:center;margin-bottom:30px}.wallet-balance h3{font-size:1.1em;opacity:.9;margin-bottom:10px}.balance-amount{font-size:2.5em;font-weight:bold;color:#ffeb3b}.festivals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:30px}.festival-card{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);padding:25px;border-radius:10px;color:#fff;text-align:center;transition:transform .3s,box-shadow .3s}.festival-card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(245,87,108,.3)}.festival-card h3{font-size:1.3em;margin-bottom:10px}.festival-date{font-size:.9em;opacity:.9;margin-bottom:10px}.amount{font-size:1.8em;font-weight:bold;color:#ffeb3b;margin:15px 0}.receive-btn{background:#fff;color:#f5576c;border:none;padding:10px 20px;border-radius:25px;font-weight:bold;cursor:pointer;transition:all .3s;font-size:.9em}.receive-btn:hover{background:#ffeb3b;transform:scale(1.05)}.info-box{background:#e8f5e9;border-left:4px solid #4caf50;padding:20px;border-radius:5px;margin-top:20px;color:#333}.info-box h4{color:#2e7d32;margin-bottom:10px}.info-box ul{margin-left:20px;line-height:1.8}.status-badge{display:inline-block;background:#4caf50;color:#fff;padding:5px 10px;border-radius:20px;font-size:.8em;margin-top:10px}
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}.container{background:#fff;padding:40px;border-radius:15px;box-shadow:0 15px 35px rgba(0,0,0,.3);max-width:700px;width:100%}.header{text-align:center;margin-bottom:30px}.header h1{color:#667eea;font-size:2.5em;margin-bottom:10px}.wallet-balance{background:linear-gradient(135deg,#d32f2f 0%,#ff6f00 100%);color:#fff;padding:25px;border-radius:10px;text-align:center;margin-bottom:30px;position:relative;overflow:hidden}.wallet-balance::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1px);background-size:20px 20px;animation:sparkle 3s linear infinite}@keyframes sparkle{0%{transform:translate(0,0)}100%{transform:translate(20px,20px)}}.wallet-balance h3{font-size:1.1em;opacity:.9;margin-bottom:10px;position:relative;z-index:1}.balance-amount{font-size:2.5em;font-weight:bold;color:#ffeb3b;margin:15px 0;position:relative;z-index:1}.festivals{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:30px}.festival-card{background:linear-gradient(135deg,#d32f2f 0%,#ff6f00 100%);padding:25px;border-radius:10px;color:#fff;text-align:center;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;border:3px solid #ffd700}.festival-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.05) 10px,rgba(255,255,255,.05) 20px)}.festival-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 15px 30px rgba(211,47,47,.4)}.festival-card h3{font-size:1.8em;margin-bottom:10px;position:relative;z-index:1}.festival-card-content{position:relative;z-index:1}.festival-date{font-size:.9em;opacity:.9;margin-bottom:10px}.amount{font-size:2em;font-weight:bold;color:#ffeb3b;margin:15px 0;text-shadow:2px 2px 4px rgba(0,0,0,.3)}.red-envelope-icon{font-size:3em;margin:10px 0;animation:bounce 1s infinite}.receive-btn{background:#fff;color:#d32f2f;border:none;padding:12px 25px;border-radius:25px;font-weight:bold;cursor:pointer;transition:all .3s;font-size:.95em;border:2px solid #d32f2f}.receive-btn:hover{background:#ffeb3b;transform:scale(1.1);box-shadow:0 5px 15px rgba(211,47,47,.3)}.receive-btn:disabled{opacity:.5;cursor:not-allowed}.info-box{background:#fff3e0;border-left:4px solid #ff6f00;padding:20px;border-radius:5px;margin-top:20px;color:#333}.info-box h4{color:#d32f2f;margin-bottom:10px}.info-box ul{margin-left:20px;line-height:1.8}.status-badge{display:inline-block;background:#4caf50;color:#fff;padding:5px 10px;border-radius:20px;font-size:.8em;margin-top:10px}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>💳 Wallet - แจกเงินทุกเทศกาล</h1>
+            <h1>🧧 Wallet - แจกเงินทุกเทศกาล</h1>
             <p>ระบบแจกเงินอัตโนมัติจากกระเป๋าดิจิทัล</p>
         </div>
 
@@ -22,51 +22,69 @@
 
         <div class="festivals">
             <div class="festival-card">
-                <h3>🎆 วันสัตหีบ</h3>
-                <div class="festival-date">31 ธันวาคม</div>
-                <div class="amount">฿ 500</div>
-                <button class="receive-btn">รับเงินสดใจ</button>
-                <div class="status-badge">✓ พร้อมรับ</div>
+                <div class="red-envelope-icon">🧧</div>
+                <h3>วันสัตหีบ</h3>
+                <div class="festival-card-content">
+                    <div class="festival-date">31 ธันวาคม</div>
+                    <div class="amount">฿ 500</div>
+                    <button class="receive-btn">รับอั่งเปา</button>
+                    <div class="status-badge">✓ พร้อมรับ</div>
+                </div>
             </div>
 
             <div class="festival-card">
-                <h3>🎄 คริสต์มาส</h3>
-                <div class="festival-date">25 ธันวาคม</div>
-                <div class="amount">฿ 300</div>
-                <button class="receive-btn">รับเงินสดใจ</button>
-                <div class="status-badge">✓ พร้อมรับ</div>
+                <div class="red-envelope-icon">🧧</div>
+                <h3>คริสต์มาส</h3>
+                <div class="festival-card-content">
+                    <div class="festival-date">25 ธันวาคม</div>
+                    <div class="amount">฿ 300</div>
+                    <button class="receive-btn">รับอั่งเปา</button>
+                    <div class="status-badge">✓ พร้อมรับ</div>
+                </div>
             </div>
 
             <div class="festival-card">
-                <h3>🧧 ตรุษจีน</h3>
-                <div class="festival-date">10 กุมภาพันธ์</div>
-                <div class="amount">฿ 800</div>
-                <button class="receive-btn">รับเงินสดใจ</button>
-                <div class="status-badge">✓ พร้อมรับ</div>
+                <div class="red-envelope-icon">🧧</div>
+                <h3>ตรุษจีน</h3>
+                <div class="festival-card-content">
+                    <div class="festival-date">10 กุมภาพันธ์</div>
+                    <div class="amount">฿ 800</div>
+                    <button class="receive-btn">รับอั่งเปา</button>
+                    <div class="status-badge">✓ พร้อมรับ</div>
+                </div>
             </div>
 
             <div class="festival-card">
-                <h3>🎃 ฮาโลวีน</h3>
-                <div class="festival-date">31 ตุลาคม</div>
-                <div class="amount">฿ 250</div>
-                <button class="receive-btn">รับเงินสดใจ</button>
-                <div class="status-badge">✓ พร้อมรับ</div>
+                <div class="red-envelope-icon">🧧</div>
+                <h3>ฮาโลวีน</h3>
+                <div class="festival-card-content">
+                    <div class="festival-date">31 ตุลาคม</div>
+                    <div class="amount">฿ 250</div>
+                    <button class="receive-btn">รับอั่งเปา</button>
+                    <div class="status-badge">✓ พร้อมรับ</div>
+                </div>
             </div>
 
             <div class="festival-card">
-                <h3>🎊 ปีใหม่</h3>
-                <div class="festival-date">1 มกราคม</div>
-                <div class="amount">฿ 1,000</div>
-                <button class="receive-btn">รับเงินสดใจ</button>
-                <div class="status-badge">✓ พร้อมรับ</div>
+                <div class="red-envelope-icon">🧧</div>
+                <h3>ปีใหม่</h3>
+                <div class="festival-card-content">
+                    <div class="festival-date">1 มกราคม</div>
+                    <div class="amount">฿ 1,000</div>
+                    <button class="receive-btn">รับอั่งเปา</button>
+                    <div class="status-badge">✓ พร้อมรับ</div>
+                </div>
             </div>
 
             <div class="festival-card">
-                <h3>🌸 สงกรานต์</h3>
-                <div class="festival-date">13-15 เมษายน</div>
-                <div class="amount">฿ 600</div>
-                <button class="receive-btn">รับเงินสดใจ</button>
-                <div class="status-badge">✓ พร้อมรับ</div>
+                <div class="red-envelope-icon">🧧</div>
+                <h3>สงกรานต์</h3>
+                <div class="festival-card-content">
+                    <div class="festival-date">13-15 เมษายน</div>
+                    <div class="amount">฿ 600</div>
+                    <button class="receive-btn">รับอั่งเปา</button>
+                    <div class="status-badge">✓ พร้อมรับ</div>
+                </div>
             </div>
         </div>
 
@@ -74,8 +92,8 @@
             <h4>📌 วิธีการใช้งาน:</h4>
             <ul>
                 <li>✅ ตรวจสอบยอดเงินในกระเป๋า</li>
-                <li>✅ เลือกเทศกาลที่ต้องการรับเงิน</li>
-                <li>✅ คลิก "รับเงินสดใจ" เพื่อรับเงิน</li>
+                <li>✅ เลือกเทศกาลที่ต้องการรับอั่งเปา</li>
+                <li>✅ คลิก "รับอั่งเปา" เพื่อรับเงิน</li>
                 <li>✅ เงินจะเข้าบัญชีของคุณในทันที</li>
                 <li>✅ ตรวจสอบประวัติการรับเงิน</li>
             </ul>
@@ -83,7 +101,7 @@
     </div>
 
     <script>
-        document.querySelectorAll('.receive-btn').forEach(btn=>{btn.addEventListener('click',function(){const amount=this.parentElement.querySelector('.amount').textContent;alert(`✅ รับเงิน ${amount} เรียบร้อย!\nเงินจะเข้าบัญชีของคุณในภายใน 5 นาที`);this.disabled=true;this.textContent='✓ ได้รับแล้ว';this.style.opacity='0.5'})})
+        document.querySelectorAll('.receive-btn').forEach(btn=>{btn.addEventListener('click',function(){const amount=this.parentElement.querySelector('.amount').textContent;alert(`✅ ได้รับอั่งเปา ${amount} เรียบร้อย!\n🧧 เงินจะเข้าบัญชีของคุณในภายใน 5 นาที`);this.disabled=true;this.textContent='✓ ได้รับแล้ว';this.style.opacity='0.6'})})
     </script>
 </body>
 </html>
